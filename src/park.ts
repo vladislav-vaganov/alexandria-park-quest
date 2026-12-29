@@ -10,6 +10,8 @@ export type Gate = {
   name: string
   subtitle: string
   position: Point
+  riddle: string
+  answer: string
   stopIds: string[]
   path: Point[]
 }
@@ -58,6 +60,8 @@ export const gates: Gate[] = [
     id: 'farm',
     name: 'Фермерские ворота',
     subtitle: 'Санкт-Петербургский проспект, у телеграфной станции',
+    riddle: 'Что помогало телеграфу передавать вести по проводам, а сегодня зажигает лампы и заряжает телефон?',
+    answer: 'ЭЛЕКТРИЧЕСТВО',
     position: [59.8774115, 29.9287438],
     stopIds: ['new-farm', 'chapel', 'grave', 'fire', 'farm', 'fortress', 'tennis', 'night', 'builders', 'ruin', 'mill', 'post', 'telegraph'],
     path: [
@@ -106,6 +110,8 @@ export const gates: Gate[] = [
     id: 'zoo',
     name: 'Зверинские ворота',
     subtitle: 'Со стороны Зверинской улицы, у капеллы',
+    riddle: 'У капеллы восемь шпилей, а у Фермерского дворца — галерея. Как называется искусство придумывать и строить здания?',
+    answer: 'АРХИТЕКТУРА',
     position: [59.8802659, 29.9284564],
     stopIds: ['chapel', 'grave', 'fire', 'farm', 'fortress', 'tennis', 'night', 'builders', 'ruin', 'well', 'avenue'],
     path: [
@@ -149,6 +155,8 @@ export const gates: Gate[] = [
     id: 'east',
     name: 'Вход с улицы Чайковского',
     subtitle: 'У Санкт-Петербургского проспекта, ближе к Коттеджу',
+    riddle: 'От Коттеджа к Нижней даче дорога идёт под гору. Как называют участок земли, который поднимается над всем вокруг?',
+    answer: 'ВОЗВЫШЕННОСТЬ',
     position: [59.8750367, 29.9459451],
     stopIds: ['guard', 'gym', 'garden', 'gazebo', 'ruin', 'terrace', 'marine', 'sea', 'lower', 'stream', 'admiral', 'cottage', 'kitchen'],
     path: [
@@ -236,6 +244,8 @@ export const gates: Gate[] = [
     id: 'nikolay',
     name: 'Никольские ворота',
     subtitle: 'Из Нижнего парка · только летом',
+    riddle: 'Представь, что поднимаешь паруса в Финском заливе. Как называют путешественника, который по морю добирается до далёких берегов?',
+    answer: 'МОРЕПЛАВАТЕЛЬ',
     position: [59.8819819, 29.9300705],
     stopIds: ['avenue', 'chapel', 'grave', 'fire', 'farm', 'fortress', 'builders', 'ruin', 'terrace', 'sea', 'marine', 'bench', 'well'],
     path: [

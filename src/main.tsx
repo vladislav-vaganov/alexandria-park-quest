@@ -35,6 +35,7 @@ function App() {
   const index = route.indexOf(place)
   const count = route.filter(stop => found.includes(stop.id)).length
   const done = place && found.includes(place.id)
+  const letters = gate?.stopIds.map((id, i) => found.includes(id) ? gate.answer[i] : '·') ?? []
   const next = [...route.slice(index+1), ...route.slice(0,index)].find(stop => !found.includes(stop.id))
   function choose(g: Gate) {
     const first = g.stopIds[0]
@@ -90,7 +91,7 @@ function App() {
         </div>}
         <div id="explore" className={gate ? 'explore walking' : 'explore choosing'}>
           {!gate && <div className="gates">
-            <p>Выберите вход на карте или в списке. Ищите места по подсказкам, собирайте венок белых роз и возвращайтесь к тем же воротам.</p>
+            <p>Выберите вход на карте или в списке. Каждая отметка открывает букву загаданного слова и добавляет белую розу в венок. Маршрут вернёт вас к месту старта.</p>
             {gates.map(g => <button key={g.id} className="gate" onClick={()=>choose(g)}>
               <span className="symbol">{gateIcon(g)}</span>
               <span><strong>{g.name}</strong><small>{g.subtitle}</small></span>
@@ -119,6 +120,15 @@ function App() {
                 ? 'Венок собран! Возвращайтесь к месту старта — ' + gate.name + '.'
                 : 'Роза в венке! Собрано ' + count + ' из ' + route.length + '.'}</>}
             </div>
+            <div className="riddle" aria-live="polite">
+              <strong>{count === route.length ? 'Слово собрано!' : 'Загадка маршрута'}</strong>
+              <p>{gate.riddle}</p>
+              <div className="letters" role="img" aria-label={count === route.length
+                ? 'Ответ — ' + gate.answer
+                : 'Собранные буквы ' + letters.join(' ')}>
+                {letters.map((letter, i) => <span key={i} className={i === index ? 'current' : ''}>{letter}</span>)}
+              </div>
+            </div>
             <h4>История места</h4>
             {place.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
             <div className="sources">{place.sources.map((link,i)=><a href={link} target="_blank" rel="noreferrer" key={link}>Источник{place.sources.length>1 ? ' '+(i+1) : ''}<ExternalLink size={12}/></a>)}</div>
@@ -138,7 +148,7 @@ function App() {
     <dialog ref={modal} aria-labelledby="restart-title">
       <button className="close" aria-label="Закрыть" onClick={()=>modal.current?.close()}><X size={20}/></button>
       <h3 id="restart-title">Начать заново?</h3>
-      <p>Все отметки на маршрутах и в справочнике исчезнут. Вы снова сможете выбрать вход.</p>
+      <p>Все отметки на маршрутах и в справочнике исчезнут. Буквы и розы придётся собрать заново.</p>
       <div className="task-buttons"><button className="outline" onClick={()=>modal.current?.close()}>Отмена</button><button className="solid" onClick={startOver}>Начать заново</button></div>
     </dialog>
   </>
